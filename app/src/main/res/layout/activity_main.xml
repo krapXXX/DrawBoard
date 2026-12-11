@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/canvas_background">
+
+    <dev.arina.drawboard.DrawingView
+        android:id="@+id/drawingView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top bar -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="top"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="✎ DrawBoard"
+            android:textColor="@color/icon_color"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="80dp"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/primary"
+            android:text="Save"
+            android:textAllCaps="false"
+            android:textColor="@color/white" />
+
+    </LinearLayout>
+
+    <!-- Colors and stroke width -->
+
+    <LinearLayout
+        android:layout_width="112dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="68dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_toolbar"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/colorBlack"
+                style="@style/ColorButton"
+                android:backgroundTint="@color/black" />
+
+            <Button
+                android:id="@+id/colorRed"
+                style="@style/ColorButton"
+                android:backgroundTint="@color/draw_red" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/colorBlue"
+                style="@style/ColorButton"
+                android:backgroundTint="@color/draw_blue" />
+
+            <Button
+                android:id="@+id/colorGreen"
+                style="@style/ColorButton"
+                android:backgroundTint="@color/draw_green" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/colorYellow"
+                style="@style/ColorButton"
+                android:backgroundTint="@color/draw_yellow" />
+
+            <Button
+                android:id="@+id/colorPurple"
+                style="@style/ColorButton"
+                android:backgroundTint="@color/draw_purple" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Size"
+            android:textColor="@color/icon_color"
+            android:textSize="12sp" />
+
+        <SeekBar
+            android:id="@+id/seekStroke"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="28"
+            android:progress="4"
+            android:progressTint="@color/primary"
+            android:thumbTint="@color/primary" />
+
+    </LinearLayout>
+
+    <!-- Bottom panels -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="12dp"
+        android:orientation="vertical">
+
+        <!-- Undo, Redo, Clear -->
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_toolbar"
+            android:elevation="4dp"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <Button
+                android:id="@+id/btnUndo"
+                style="@style/ToolButton"
+                android:text="↶"
+                android:contentDescription="Undo" />
+
+            <Button
+                android:id="@+id/btnRedo"
+                style="@style/ToolButton"
+                android:text="↷"
+                android:contentDescription="Redo" />
+
+            <Button
+                android:id="@+id/btnClear"
+                style="@style/ToolButton"
+                android:text="⌫"
+                android:contentDescription="Clear canvas" />
+
+        </LinearLayout>
+
+        <!-- Drawing tools -->
+
+        <HorizontalScrollView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_toolbar"
+            android:elevation="4dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <Button
+                    android:id="@+id/btnPen"
+                    style="@style/ToolButton"
+                    android:text="✎"
+                    android:contentDescription="Pen" />
+
+                <Button
+                    android:id="@+id/btnEraser"
+                    style="@style/ToolButton"
+                    android:text="◇"
+                    android:contentDescription="Eraser" />
+
+                <Button
+                    android:id="@+id/btnLine"
+                    style="@style/ToolButton"
+                    android:text="╱"
+                    android:contentDescription="Line" />
+
+                <Button
+                    android:id="@+id/btnArrow"
+                    style="@style/ToolButton"
+                    android:text="↗"
+                    android:contentDescription="Arrow" />
+
+                <Button
+                    android:id="@+id/btnRectangle"
+                    style="@style/ToolButton"
+                    android:text="□"
+                    android:contentDescription="Rectangle" />
+
+                <Button
+                    android:id="@+id/btnCircle"
+                    style="@style/ToolButton"
+                    android:text="○"
+                    android:contentDescription="Circle" />
+
+                <Button
+                    android:id="@+id/btnText"
+                    style="@style/ToolButton"
+                    android:text="T"
+                    android:contentDescription="Text" />
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+    </LinearLayout>
+
+</FrameLayout>
