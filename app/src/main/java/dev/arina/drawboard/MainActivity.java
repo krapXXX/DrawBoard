@@ -14,6 +14,7 @@ import android.os.Build;
 import android.provider.MediaStore;
 
 import java.io.OutputStream;
+import android.content.Intent;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -247,7 +248,15 @@ public class MainActivity extends AppCompatActivity {
                         null,
                         null
                 );
+                DrawingEntity drawing = new DrawingEntity(
+                        fileName,
+                        uri.toString(),
+                        System.currentTimeMillis()
+                );
 
+                AppDatabase.getInstance(getApplicationContext())
+                        .drawingDao()
+                        .insert(drawing);
                 runOnUiThread(() -> {
 
                     Toast.makeText(
@@ -294,7 +303,15 @@ public class MainActivity extends AppCompatActivity {
 
             drawingView.redo();
         });
+        findViewById(R.id.btnGallery).setOnClickListener(v -> {
 
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    GalleryActivity.class
+            );
+
+            startActivity(intent);
+        });
         findViewById(R.id.btnClear).setOnClickListener(v -> {
 
             new AlertDialog.Builder(this)
